@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>肩部跟练 · FORM</title>
+<meta name="description" content="跟着 13 个可旋转的 3D 动作练肩。逐个查看肌群、关节与动作要领，随时暂停、慢放和记录进度。">
+<meta name="theme-color" content="#101112"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="coach.js">
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><img src="mark.svg" alt="">FORM</div><span class="navTitle">肩部跟练</span>
+ <div class="spacer"></div>
+ <button id="clock" class="pill"><i data-icon="clock"></i><span>休息计时</span></button>
+ <button id="menu" class="pill"><i data-icon="list"></i>目录</button>
+ <div class="summary"><span>训练进度</span><b id="count">0</b><em>/ 13</em><div id="meter"></div></div>
+ <button id="reset" class="icon" title="重置训练进度" aria-label="重置训练进度"><i data-icon="reset"></i></button>
+</div></header>
+<main class="wrap">
+<article>
+ <section id="stage" aria-label="动作演示播放器">
+  <img id="poster" alt=""><canvas id="visual" aria-label="动作演示，可拖动旋转视角"></canvas>
+  <video hidden muted playsinline loop preload="metadata"></video>
+  <div class="top"><span class="badge"><b></b><span id="mode">3D 演示</span></span><span id="drag"><i data-icon="orbit"></i>拖动旋转视角</span><button class="icon" id="expand" aria-label="全屏演示" title="全屏演示"><i data-icon="expand"></i></button></div>
+  <div class="viewbar"><button class="icon" id="home" title="恢复视角" aria-label="恢复视角"><i data-icon="home"></i></button><button class="icon" id="plus" aria-label="放大" title="放大"><i data-icon="plus"></i></button><button class="icon" id="minus" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button></div>
+  <div class="bottom"><div class="fullName"></div><div class="controls">
+   <button id="play" class="icon" aria-label="暂停"><i data-icon="pause"></i></button>
+   <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="动作进度">
+   <button id="speed" aria-label="切换播放速度">1.0×</button>
+   <span class="bar"></span><button id="loop" class="icon" aria-label="循环播放" title="循环播放" aria-pressed="true"><i data-icon="loop"></i></button>
+  </div></div>
+ </section>
+ <div class="details">
+  <div class="titleRow"><div class="titleBlock"><div class="eyebrow"><span id="group"></span><span id="position"></span></div>
+  <h1 id="name"></h1></div>
+  <div class="actions"><button id="previous" class="square" aria-label="上一个动作" title="上一个动作"><i data-icon="left"></i></button><button id="done" class="primary"></button><button id="next" class="square" aria-label="下一个动作" title="下一个动作"><i data-icon="right"></i></button></div></div>
+  <div class="anatomy"><div><i data-icon="target"></i><div><h2>训练肌群</h2><p id="muscles"></p></div></div><div><i data-icon="joint"></i><div><h2>涉及关节</h2><p id="joints"></p></div></div></div>
+  <section class="tips"><h2>动作要领</h2><ol></ol><p id="version"></p></section>
+  <footer><i data-icon="info"></i><p>动画仅演示动作轨迹。请用轻重量熟悉动作，在无痛范围内练习。如有疼痛，立即停止。</p><button id="more">计划说明</button></footer>
+ </div>
+</article>
+<div id="shade"></div>
+<aside aria-label="训练目录">
+ <div class="asideTitle"><i data-icon="list"></i><h2>训练目录</h2><span>13 个动作</span><button id="closeMenu" class="icon" aria-label="关闭目录"><i data-icon="close"></i></button></div>
+ <div id="list"></div>
+ <div class="asideBottom"><button id="mobileReset"><i data-icon="reset"></i>重置进度</button><span id="mobileCount"></span></div>
+</aside>
+</main>
+<dialog id="timer"><div class="dialogHead"><h2>休息计时</h2><button class="icon dismiss" aria-label="关闭"><i data-icon="close"></i></button></div>
+ <div id="time">01:00</div><div class="choices"><button>30 秒</button><button class="chosen">60 秒</button><button>90 秒</button><button>120 秒</button></div>
+ <div class="dialogActions"><button id="clearTime" class="square">重置</button><button id="startTime" class="primary">开始计时</button></div></dialog>
+<dialog id="notice"><div class="dialogHead"><h2></h2><button class="icon dismiss" aria-label="关闭"><i data-icon="close"></i></button></div><div id="message"></div><div class="dialogActions"><button class="square dismiss">取消</button><button class="primary" id="confirm"></button></div></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>
